@@ -81,8 +81,8 @@ a { color: inherit; }
 .hello { margin: 0; color: var(--muted); font-size: 20px; font-weight: 400; }
 .hero-name { margin: 2px 0 6px; font-size: clamp(22px, 2.4vw, 28px); font-weight: 500; color: #d9d9dc; }
 .hero-role {
-  margin: 0 0 18px; font-weight: 700; letter-spacing: -0.03em;
-  font-size: clamp(46px, 6.6vw, 84px); line-height: 1.02;
+  margin: 0 0 10px; padding-bottom: 0.14em; font-weight: 700; letter-spacing: -0.03em;
+  font-size: clamp(46px, 6.6vw, 84px); line-height: 1.06;
   background: linear-gradient(100deg, var(--orange) 10%, var(--orange-2) 90%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
@@ -97,7 +97,7 @@ a { color: inherit; }
 .social:hover { border-color: var(--orange); color: #07140c; background: var(--orange); transform: translateY(-2px); }
 .social svg { width: 18px; height: 18px; }
 
-.hero-actions { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 44px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 16px; }
 
 .stats {
   margin: 0; display: grid; grid-template-columns: repeat(3, auto); justify-content: start;
@@ -110,27 +110,24 @@ a { color: inherit; }
 .stats > div { display: flex; flex-direction: column; }
 
 .hero-visual { position: relative; display: grid; place-items: center; }
-.portrait { position: relative; width: min(420px, 100%); aspect-ratio: 1; }
+.portrait { position: relative; width: min(400px, 100%); aspect-ratio: 1; }
 .portrait::before {
-  content: ""; position: absolute; inset: -25%;
-  background: radial-gradient(closest-side, rgba(34,197,94,0.14), transparent); pointer-events: none;
+  content: ""; position: absolute; inset: -30%;
+  background: radial-gradient(closest-side, rgba(34,197,94,0.16), transparent); pointer-events: none;
 }
-.disc {
-  position: absolute; inset: 0; border-radius: 50%;
-  background: radial-gradient(circle at 50% 30%, #2c2f34 0%, #1e2024 55%, #17181b 100%);
-  box-shadow: 0 0 0 1px #2e3137;
-}
-.disc::after {
-  content: ""; position: absolute; inset: -16px; border-radius: 50%;
+.portrait::after {
+  content: ""; position: absolute; inset: -18px; border-radius: 50%;
   border: 1.5px dashed rgba(34,197,94,0.45); animation: spin 60s linear infinite;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
-/* Head-and-shoulders portrait, clipped to the circle. */
-.bust { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; }
-.bust picture { position: absolute; left: 50%; bottom: 0; width: 124%; transform: translateX(-52%); }
-.me { width: 100%; height: auto; max-width: none; }
+.portrait picture { position: absolute; inset: 0; }
+.me {
+  width: 100%; height: 100%; object-fit: cover; border-radius: 50%;
+  border: 6px solid var(--card);
+  box-shadow: 0 0 0 2px var(--orange), 0 30px 80px -30px rgba(34,197,94,0.5);
+}
 .ask-chip {
-  position: absolute; right: -70px; top: auto; bottom: 10%;
+  position: absolute; right: -60px; top: auto; bottom: 6%;
   display: inline-flex; align-items: center; gap: 10px;
   background: rgba(27,28,32,0.92); backdrop-filter: blur(8px); color: var(--text);
   border: 1px solid #3a3c42; border-radius: 999px; padding: 10px 16px;
@@ -316,7 +313,7 @@ a { color: inherit; }
 @media (max-width: 980px) {
   .hero { grid-template-columns: minmax(0, 1fr); padding-top: 110px; min-height: auto; text-align: left; }
   .hero-visual { order: -1; }
-  .portrait { width: min(300px, 78%); }
+  .portrait { width: min(280px, 74%); }
   .ask-chip { bottom: -18px !important; }
   .assistant, .exp-grid, .cta { grid-template-columns: minmax(0, 1fr); }
   .projects { grid-template-columns: minmax(0, 1fr); }

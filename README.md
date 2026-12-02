@@ -34,7 +34,7 @@ Groq API (open-weight LLM, streamed)  ──►  answer streams back word by wor
 | `index.html`, `style.css`, `app.js` | The page |
 | `api/chat.js` | The serverless assistant endpoint |
 | `dev-server.mjs` | Local preview (`npm run dev`) |
-| `me.webp`, `me.png`, `avatar.webp` | Your photo (background removed) and chat avatar. Replace them to change the photo |
+| `me.webp`, `me.jpg`, `avatar.webp` | Your photo (square crop) and chat avatar. Replace them to change the photo |
 | `fonts/` | Poppins, self-hosted (SIL Open Font License) |
 | `cv.pdf` | **Add your CV here** with this exact name |
 

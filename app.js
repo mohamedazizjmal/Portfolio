@@ -33,10 +33,6 @@ const socials = [
 $("#socials").innerHTML = socials;
 $("#contact-socials").innerHTML = socials;
 
-$("#stats").innerHTML = P.stats
-  .map((s) => `<div><dt>${esc(s.value.replace("{projects}", P.projects.length))}</dt><dd>${esc(s.label)}</dd></div>`)
-  .join("");
-
 /* ---------- Projects ---------- */
 const tags = ["All", ...new Set(P.projects.map((p) => p.tag))];
 $("#filters").innerHTML = tags
